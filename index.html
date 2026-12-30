@@ -80,8 +80,8 @@ dd{margin:0}
 <div class="two">
   <div>
     <p class="lead">Cropduster began with friends who were all making their own records. The idea was simple: share the work, split the cost of promotion, and find strength in numbers.</p>
-    <p>It ran as a true co-operative. The original six were Bob Perry, Health &amp; Happiness Show, Julia Greenberg, Birdy, Chris Merola and The Other 99.</p>
-    <p>The bands overlapped, too. Alan Katz, Chris Flynn and Sean Seymour played in the Bob Perry Band, Birdy and The Other 99.</p>
+    <p>It ran as a true co-operative, starting with six acts who owned their music and ran the label together.</p>
+    <p>The bands overlapped, too, with some of the same players turning up in two or three of them.</p>
   </div>
   <dl>
     <dt>1994</dt><dd>Bob Perry, Alan Katz, Chris Flynn and Sean Seymour put the name Cropduster Records on <i>Somewhere Out There</i>, a CD-EP by their band, tabulaRASA.</dd>
@@ -146,12 +146,12 @@ const releases=[
 document.getElementById("rack").innerHTML=releases.map(([n,a,t,y])=>`<div class="sp"><b>${n}</b><span class="t"><strong>${a}</strong>${t?", "+t:""}</span><span class="y">${y}</span></div>`).join("");
 
 const artists=[
- ["Birdy","Stephanie Seymour’s project, with Chris Merola, Chris Flynn, Alan Katz and Sean Seymour.<br><a href=\"https://stephanieseymour.bandcamp.com/album/grand-isle\">Stephanie’s latest: Grand Isle (2026)</a>"],
- ["Julia Greenberg","Singer and songwriter. Her album Past Your Eyes was one of the label’s first releases.<br><a href=\"https://juliagreenberg.bandcamp.com/album/born-sentimental\">Latest release: Born Sentimental (2026)</a>"],
- ["Bob Perry","Songwriter, and guitarist in Winter Hours. The Bob Perry Band was Bob with Alan Katz, Chris Flynn and Sean Seymour.<br><a href=\"https://bobperry.bandcamp.com/album/a-world-like-this\">Latest album: A World Like This (2021)</a>"],
- ["Chris Merola","Made the album Straight Answer in a Crooked Town, and played guitar in Birdy."],
- ["Health &amp; Happiness Show","Led by James Mastro, formerly of the Hoboken band The Bongos.<br><a href=\"https://jamesmastro.bandcamp.com/album/dawn-of-a-new-error-2\">James’s latest: Dawn of a New Error (2024)</a><br><a href=\"https://open.spotify.com/album/74OpvOfn8KB1EHRz5CrjWB\">Nuts and Bolts, with Richard Barone (1983, reissued 2026)</a>"],
- ["The Other 99","Alan Katz, Chris Flynn, Jeff Epstein and Sean Seymour."]
+ ["Birdy","Stephanie Seymour’s band. <i>Supernominal Paraphernalia</i>, co-produced by Gene Holder of the dB’s, was the first Cropduster release to pass one million streams on Spotify.<br><a href=\"https://stephanieseymour.bandcamp.com/album/grand-isle\">Stephanie’s latest: Grand Isle (2026)</a>"],
+ ["Julia Greenberg","“Pitiful You,” from <i>Past Your Eyes</i>, made Rolling Stone’s most-downloaded MP3 chart, just behind Eminem.<br><a href=\"https://juliagreenberg.bandcamp.com/album/born-sentimental\">Latest release: Born Sentimental (2026)</a>"],
+ ["Bob Perry","The Winter Hours guitarist made <i>Light Fuse, Run Away</i> with members of Luna and the Feelies, then took the Bob Perry Band to South by Southwest in 2000.<br><a href=\"https://bobperry.bandcamp.com/album/a-world-like-this\">Latest album: A World Like This (2021)</a>"],
+ ["Chris Merola","Sang, played nearly every instrument and recorded all of <i>Straight Answer in a Crooked Town</i> himself, on a four-track cassette machine."],
+ ["Health &amp; Happiness Show","James Mastro of The Bongos led the band. <i>Sad and Sexy</i>, their third album, features original Feelies drummer Vincent DeNunzio.<br><a href=\"https://jamesmastro.bandcamp.com/album/dawn-of-a-new-error-2\">James’s latest: Dawn of a New Error (2024)</a><br><a href=\"https://open.spotify.com/album/74OpvOfn8KB1EHRz5CrjWB\">Nuts and Bolts, with Richard Barone (1983, reissued 2026)</a>"],
+ ["The Other 99","Alan Katz, Jeff Epstein, Chris Flynn and Sean Seymour. Gene Holder of the dB’s produced <i>At the Eleventh Hour</i>, and Time Out New York called the band “right up our alley.”<br><a href=\"https://theother99.bandcamp.com/album/at-the-eleventh-hour-deluxe-edition\">At the Eleventh Hour (Deluxe Edition)</a>"]
 ];
 document.getElementById("cast").innerHTML=artists.map(([n,t])=>`<div><h3>${n}</h3><p>${t}</p></div>`).join("");
 }
