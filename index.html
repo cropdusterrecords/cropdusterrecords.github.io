@@ -113,13 +113,44 @@ dd{margin:0}
 </section>
 
 <style>
-#cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px}
-#cast p a{display:inline-block;margin-top:6px;font-weight:500}
+#cast,#cast2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px}
+#cast p a,#cast2 p a{display:inline-block;margin-top:6px;font-weight:500}
 .also{margin-top:36px}
 </style>
 <section id="artists"><h2>The original six</h2>
   <div id="cast"></div>
 </section>
+
+<section id="next" class="grey"><h2>The next six</h2>
+  <div id="cast2"></div>
+  <p class="also">The Sharp Things, Perry Serpa’s chamber pop band, had joined the roster too. Cropduster went quiet before they could make a record together.</p>
+</section>
+
+<style>
+#friends .btn{background:var(--ink);color:#fff;margin-top:12px}
+#friends .btn:hover{background:#fff;color:var(--ink)}
+#friends ul{list-style:none;margin:0;padding:0}
+#friends li{padding:10px 0;border-top:2px solid var(--ink);line-height:1.35}
+#friends li b{font-weight:600}
+</style>
+<section id="friends" class="amber"><h2>Friends of Cropduster</h2>
+<div class="two">
+  <div>
+    <p>In 2000 the co-op was still too new to take on more members. So Cropduster started a friends program for artists it loved, and sold their CDs on its website right beside its own. The plan was that their next record would be a Cropduster release.</p>
+    <p>For Amanda Thorpe and Green Rooftops, it was.</p>
+    <a class="btn" href="https://open.spotify.com/playlist/26UdjH4X9fGjPu9sqDQtD4">Play Friends of Cropduster</a>
+  </div>
+  <ul>
+    <li><b>Amanda Thorpe</b>, <a href="https://open.spotify.com/album/5tm3AxIkeq15JkBYLyr5za">Too Many Spirits</a></li>
+    <li><b>Green Rooftops</b>, Green Rooftops</li>
+    <li><b>Miss Tammy Faye Starlite</b>, <a href="https://open.spotify.com/album/3OOimzwAsFwNALPDV9SFSA">On My Knees</a></li>
+    <li><b>Eddie Skuller</b>, The Soul of Eddie Skuller</li>
+    <li><b>Bibi Farber</b>, <a href="https://open.spotify.com/album/3qZD2Ca5w7dXdNG3gz8VL8">Firepop</a></li>
+    <li><b>Philip Foxman and Prime 8</b>, <a href="https://open.spotify.com/album/3cYgnL2GlZ620SrNdd2hwv">West 4th &amp; Charles</a></li>
+  </ul>
+</div></section>
+
+<section id="memory" class="grey" style="text-align:center"><p style="max-width:none;margin:0;font-size:24px">In memory of Chris Merola and Morgan Taylor</p></section>
 
 <section id="contact" class="dark"><div class="two">
   <h2 style="margin:0">Contact</h2>
@@ -161,7 +192,15 @@ const artists=[
  ["Health &amp; Happiness Show","James Mastro of The Bongos led the band. Request magazine called <i>Sad and Sexy</i> “the alt-country album not of the month, but the year,” and Mastro “one of the very best songwriters in America.”<br><a href=\"https://jamesmastro.bandcamp.com/album/dawn-of-a-new-error-2\">James’s latest: Dawn of a New Error (2024)</a><br><a href=\"https://open.spotify.com/album/74OpvOfn8KB1EHRz5CrjWB\">Nuts and Bolts, with Richard Barone (1983, reissued 2026)</a>"],
  ["The Other 99","Alan Katz, Jeff Epstein, Chris Flynn and Sean Seymour, produced by Gene Holder of the dB’s. Sparkle wrote: “For the handful of bands who can actually back up the triple threat of great songs, burning hooks and crankin’ guitars, The Other 99 have just upped the ante.”<br><a href=\"https://theother99.bandcamp.com/album/at-the-eleventh-hour-deluxe-edition\">At the Eleventh Hour (Deluxe Edition)</a><br><a href=\"https://open.spotify.com/artist/3hBjSjOJOSL5lU37NiwKWa\">The Other 99 on Spotify</a>"]
 ];
-document.getElementById("cast").innerHTML=artists.map(([n,t])=>`<div><h3>${n}</h3><p>${t}</p></div>`).join("");
+const next=[
+ ["True Love","Tom Beaujour, Ray Kubian and Keith Hartel: three singers, three songwriters and 14 short power pop songs. Matthew Caws of Nada Surf’s review: “Songs! Songs! Songs!”"],
+ ["Amanda Thorpe","An English singer and songwriter on the New York scene. She followed <i>Mass</i> with more solo albums and the duo Bedsit Poets, with Ed Rogers of Green Rooftops.<br><a href=\"https://open.spotify.com/artist/6cTRFczPrsJAwr2mRmw5uX\">New music with Philip Shelley (2026)</a>"],
+ ["Patti Rothberg","She went from playing in the New York subway to an EMI record deal and the radio hit “Inside.” <i>Candelabra Cadabra</i> was her second album.<br><a href=\"https://open.spotify.com/album/4apVgO2PQW55kymZD2N9vt\">Latest album: Hi Fine Thanks Bye (2025)</a>"],
+ ["Green Rooftops","Laurie Brand Blackstone, Joe Condiracci, Ed Rogers and Joe Rossman, produced by Bob Perry. The Village Voice heard “Sade and her band thumbing through the Elvis Costello song book.”"],
+ ["The Crayons","Keith Caruana’s band started in Boston and came home with him to New Jersey, where they recorded <i>What Color Are You?</i><br><a href=\"https://open.spotify.com/album/2Xbgg2XN4bUSg3f8b1WEDJ\">What’s Wrong With You (2007)</a>"],
+ ["Morgan Taylor","After <i>Dream in Green</i>, Morgan created Gustafer Yellowgold, the songs and cartoons about a friendly visitor from the sun that earned two Grammy nominations.<br><a href=\"https://open.spotify.com/artist/5sGtc7Y69V5jslrvAzSYxK\">Gustafer Yellowgold on Spotify</a>"]
+];
+for(const [id,list] of [["cast",artists],["cast2",next]])document.getElementById(id).innerHTML=list.map(([n,t])=>`<div><h3>${n}</h3><p>${t}</p></div>`).join("");
 }
 </script>
 </body>
