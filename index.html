@@ -96,12 +96,15 @@ dd{margin:0}
 .sp{display:grid;grid-template-columns:104px 112px minmax(0,1fr) auto;gap:2px 18px;align-items:center;background:var(--ink);color:#fff;padding:9px 18px 9px 0;box-shadow:inset 0 2px 0 #ffffff2e}
 .sp img{display:block;width:104px;height:104px;object-fit:cover;margin:-9px 0}
 .sp b{grid-column:2}
+.sp .c{display:contents}
+.sp .t a{text-decoration-color:var(--amber)}
+.sp .t a:hover{color:var(--amber)}
 .sp b{font-weight:500;color:var(--amber)}
 .sp strong{font-weight:600}
 @media(max-width:560px){.sp{grid-template-columns:88px minmax(0,1fr) auto;gap:0 14px;padding-right:14px}.sp img{width:88px;height:88px;margin:0;grid-row:1/3}.sp:has(img){padding-top:0;padding-bottom:0}.sp:has(img) b,.sp:has(img) .y{align-self:end}.sp:has(img) .t{align-self:start;padding-bottom:7px}.sp:has(img) b,.sp:has(img) .y{padding-top:5px}.sp .t{grid-column:2/-1;grid-row:2;line-height:1.3}}
 </style>
 <section id="catalog" class="amber"><h2>The catalog</h2>
-  <p>Cropduster releases, 1994 to the present.</p>
+  <p>Cropduster releases, 1994 to the present. Underlined titles open on Spotify.</p>
   <div id="rack"></div>
 </section>
 
@@ -125,26 +128,26 @@ dd{margin:0}
 </main>
 <script>
 {
-// To add a release: copy a line. Number, artist, title, year, then the cover file in the covers folder if there is one.
+// To add a release: copy a line. Number, artist, title, year, then the cover file in the covers folder and a link to listen, if there is one.
 const releases=[
  ["1994 EP","tabulaRASA","Somewhere Out There","1994","1994-ep.jpg"],
  ["DUSTER01","Various artists","Sampilation","1999","duster01.jpg"],
- ["DUSTER02","Birdy","Supernominal Paraphernalia","1999","duster02.jpg"],
- ["DUSTER03","Julia Greenberg","Past Your Eyes","1999","duster03.jpg"],
+ ["DUSTER02","Birdy","Supernominal Paraphernalia","1999","duster02.jpg","https://open.spotify.com/album/7IX16yEt6HP5hSM2lfYk8a"],
+ ["DUSTER03","Julia Greenberg","Past Your Eyes","1999","duster03.jpg","https://open.spotify.com/album/4Mq70pdZNZuGXoqQia4e18"],
  ["DUSTER04","Bob Perry","Light Fuse, Run Away","1999","duster04.jpg"],
- ["DUSTER05","Chris Merola","Straight Answer in a Crooked Town","1999","duster05.jpg"],
- ["DUSTER06","Health &amp; Happiness Show","Sad and Sexy","1999","duster06.jpg"],
- ["DUSTER07","The Other 99","At the Eleventh Hour","2000","duster07.jpg"],
+ ["DUSTER05","Chris Merola","Straight Answer in a Crooked Town","1999","duster05.jpg","https://open.spotify.com/album/6Sx2cqQUAUT7t5r3jWn8UD"],
+ ["DUSTER06","Health &amp; Happiness Show","Sad and Sexy","1999","duster06.jpg","https://open.spotify.com/album/4JgIVkCI0moUVIQNpnfj5g"],
+ ["DUSTER07","The Other 99","At the Eleventh Hour","2000","duster07.jpg","https://open.spotify.com/album/5SfG9tXYNMz6vVlcSHpiFk"],
  ["DUSTER08","True Love","True Love","2000","duster08.jpg"],
- ["DUSTER09","Amanda Thorpe","Mass","2001","duster09.jpg"],
- ["DUSTER10","Patti Rothberg","Candelabra Cadabra","2001","duster10.jpg"],
+ ["DUSTER09","Amanda Thorpe","Mass","2001","duster09.jpg","https://open.spotify.com/album/1IocmG81LoHRHbY9IOtuvr"],
+ ["DUSTER10","Patti Rothberg","Candelabra Cadabra","2001","duster10.jpg","https://open.spotify.com/album/0trNWRHw0sNi3gSmkIUx7J"],
  ["DUSTER11","Green Rooftops","The Golden Hour","2001","duster11.jpg"],
  ["DUSTER12","Birdy","Quarantine","2001","duster12.jpg"],
- ["DUSTER14","The Crayons","What Color Are You?","2002","duster14.jpg"],
- ["2003 CD","Morgan Taylor","Dream in Green","2003","duster13.jpg"],
- ["DUSTER2601","Sean Seymour","Better Day","2026","duster2601.jpg"]
+ ["DUSTER14","The Crayons","What Color Are You?","2002","duster14.jpg","https://open.spotify.com/album/7Grl245JswukyKblKEK6Ci"],
+ ["2003 CD","Morgan Taylor","Dream in Green","2003","duster13.jpg","https://open.spotify.com/album/7EXCnqEo1eephq6I2ChtVG"],
+ ["DUSTER2601","Sean Seymour","Better Day","2026","duster2601.jpg","https://open.spotify.com/album/67Ztk6x4NLi12dO5iaTDqP"]
 ];
-document.getElementById("rack").innerHTML=releases.map(([n,a,t,y,c])=>`<div class="sp">${c?`<img src="covers/${c}" alt="${t} cover" width="104" height="104" loading="lazy">`:""}<b>${n}</b><span class="t"><strong>${a}</strong>${t?", "+t:""}</span><span class="y">${y}</span></div>`).join("");
+document.getElementById("rack").innerHTML=releases.map(([n,a,t,y,c,u])=>{const open=`href="${u}" target="_blank" rel="noopener"`,img=c?`<img src="covers/${c}" alt="${t} cover" width="104" height="104" loading="lazy">`:"";return `<div class="sp">${u?`<a class="c" ${open} tabindex="-1" aria-hidden="true">${img}</a>`:img}<b>${n}</b><span class="t"><strong>${a}</strong>, ${u?`<a ${open}>${t}</a>`:t}</span><span class="y">${y}</span></div>`}).join("");
 
 const artists=[
  ["Birdy","Stephanie Seymour’s band. <i>Supernominal Paraphernalia</i>, co-produced by Gene Holder of the dB’s, was the first Cropduster release to pass one million streams on Spotify.<br><a href=\"https://stephanieseymour.bandcamp.com/album/grand-isle\">Stephanie’s latest: Grand Isle (2026)</a>"],
